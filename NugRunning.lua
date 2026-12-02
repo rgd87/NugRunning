@@ -1418,7 +1418,10 @@ function NugRunning:StyleCooldownItemFrame(frame, force)
 
             -- cooldownFrame:Hide()
 
-            local isActive = self.isActive -- Which we get from cooldown frame hooks
+            -- local isActive = self.isActive -- parentFrame.isActive is very unreliable
+            local isActive = cooldownFrame.isActive -- Which we get from cooldown frame hooks
+
+            -- print("RefreshSpellCooldownInfo", isActive)
 
             self.activeAuraOverlay:Hide()
             self.activeAuraOverlayBorder:Hide()
@@ -1426,8 +1429,10 @@ function NugRunning:StyleCooldownItemFrame(frame, force)
             local bar = self.Bar
             if isActive then
                 local isAuraOrTotem = self.cooldownSwipeColor == CooldownViewerConstants.ITEM_AURA_COLOR
+                -- local isAuraOrTotem = self.wasSetFromAura
 
                 local r,g,b,a = self.cooldownSwipeColor.r, self.cooldownSwipeColor.g, self.cooldownSwipeColor.b, self.cooldownSwipeColor.a
+                -- print("isAuraOrTotem", isAuraOrTotem)
                 if isAuraOrTotem then
                     -- r,g,b = 0,1,0
                     -- if self.pandemicActive then
